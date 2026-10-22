@@ -1,5 +1,7 @@
 # AGENTS.md
 
+## Version: 1.1
+
 > ⚠️ 只读规则，仅用户可改。Agent 冲突需在回复提示。本文件优先级最高。
 > Git 补充：Agent 可本地 `git add` / `git commit`；严禁 `git push` 或任何远程写入。
 
@@ -37,7 +39,12 @@
 - `design.md`：仅用户要求“先设计后开工”时创建。影响设计的新需求：旧版归档到 `ai_buckup/design.md_时间.md`；版本 `vN.N` 递增；顶部留归档提示；更新；记录到 record 与 progress。顶部含版本、更新时间、关联需求。
 - `hard_bug.md`：阻塞时追加：编号、时间、状态、影响、现象、尝试、根因、方案、关联需求/测试。
 - `need_user.md`：Q/A 追加，`status: wait/done`；解决后归档到 `ai_buckup/need_user.md_时间.md`；未解决不得推进相关阻塞任务。
-- `records/`：每次需求立即建 `records/时间.md`，并追加 todo。结构：标题、时间、来源、原始需求、目标与验收、实施记录、状态。后续修改追加同文件。完成勾选 todo，状态改 `已完成`。
+- **先落盘再开工**：任何需求在开始实现、修改代码/文档、跑测试、提交 Git 之前，必须先：
+  1. 创建 `records/yyyy-MM-dd-HH-mm-ss.md`（时间为需求提出时刻）；
+  2. 在 `todo.md` 追加对应待办项；
+  3. 然后才允许开工。
+  若无法写入上述文件，不得开工，必须提示用户。
+  纯咨询、只读审查、不产生项目变更的对话可不创建 record；一旦转为实施，必须先补落盘再继续。
 - `tests/`：明确测试跑 20 轮，验证跑 3 轮，用户说明优先。目录 `tests/时间_cc/`；每轮 `record_i.md`；批次结论 `opinion.md`；`tests/opinion.md` 累积追加。每轮含时间、场景、期望、实际、结果、备注。
 
 ## 3. 超长归档
@@ -85,6 +92,7 @@ type：feat / fix / docs / style / refactor / test / chore / perf / build / ci�
 
 ## 5. 会话检查清单
 
+- [ ] 开工前是否已创建 `records/` 需求文件并追加 `todo.md`？
 - [ ] progress.md 已更新？
 - [ ] tree.md 与实际一致，且仅非 .gitignore？
 - [ ] design.md 创建/版本/归档正确？
@@ -102,6 +110,7 @@ type：feat / fix / docs / style / refactor / test / chore / perf / build / ci�
 ## 6. 禁止
 
 - ❌ 修改本文件 AGENTS.md。
+- ❌ 未先落盘 `records/` 需求文件与 `todo.md` 就开工。
 - ❌ 用对话内容替代落盘文件。
 - ❌ 自行更改命名约定或目录结构。
 - ❌ 覆盖已有记录文件（应追加）。
