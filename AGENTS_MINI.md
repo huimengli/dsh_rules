@@ -1,9 +1,10 @@
 # AGENTS.md
 
-## Version: 1.2
+## Version: 1.3
 
 > 只读规则，仅用户可改。Agent 冲突需在回复提示。本文件优先级最高。
 > Git：Agent 可本地 add/commit；严禁 push 或任何远程写入。
+> 若无远程仓库且用户允许，Agent 可 `git init` 做本地版本控制；已有 `.git` 不重建。
 
 ## 1. 核心
 
@@ -23,7 +24,7 @@
 | `progress.md` | 跨会话进度台账 | 每会话/阶段更新；>100行归档 |
 | `tree.md` | 结构快照 | 文件增删移后重建；仅非 .gitignore；用 `git ls-files --cached --others --exclude-standard` |
 | `design.md` | 总设计 | 仅用户要求“先设计后开工”时创建；顶部含版本、更新时间、关联需求；版本 `vN.N` 递增；旧版先归档 `ai_buckup/design.md_时间.md` 并留提示 |
-| `todo.md` | 待办 | 新需求立即追加 `- [ ] 时间 标题 (→ records/时间.md)`；完成改 `[x]`；>100行归档 |
+| `todo.md` | 待办 | 新需求立即追加到对应 P0-P4 块（P0 阻塞/紧急、P1 高、P2 中、P3 低、P4 backlog；默认 P2，用户指定优先）；每条格式：`- [ ] 时间 标题 (→ records/时间.md)`；完成改 `[x]`；>100行归档 |
 | `records/` | 需求记录 | 每需求一份 `yyyy-MM-dd-HH-mm-ss.md`；追加，不覆盖 |
 | `tests/` | 测试 | 明确测试20轮、验证3轮，用户说明优先；目录 `tests/时间_cc/`；每轮 `record_i.md`；批次结论 `opinion.md`；`tests/opinion.md` 累积追加；每轮含时间/场景/期望/实际/结果/备注 |
 | `hard_bug/HB-ccc.md` | 阻塞问题，每问题一份 | 追加：编号、时间、状态、影响、现象、尝试、根因、方案、关联需求/测试 |
